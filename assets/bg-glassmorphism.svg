@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="none">
+  <defs>
+    <!-- Background Base Gradient -->
+    <radialGradient id="bg-radial" cx="50%" cy="40%" r="85%" fx="35%" fy="25%">
+      <stop offset="0%" stop-color="#141f33" />
+      <stop offset="30%" stop-color="#0e1728" />
+      <stop offset="65%" stop-color="#080e1a" />
+      <stop offset="100%" stop-color="#04070d" />
+    </radialGradient>
+
+    <!-- Ambient Cyan Glow -->
+    <radialGradient id="glow-cyan" cx="18%" cy="25%" r="42%">
+      <stop offset="0%" stop-color="#19c3b1" stop-opacity="0.22" />
+      <stop offset="45%" stop-color="#19c3b1" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#19c3b1" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Ambient Violet Glow -->
+    <radialGradient id="glow-violet" cx="82%" cy="22%" r="46%">
+      <stop offset="0%" stop-color="#7c6cf2" stop-opacity="0.20" />
+      <stop offset="50%" stop-color="#7c6cf2" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#7c6cf2" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Warm Golden Light Glow -->
+    <radialGradient id="glow-gold" cx="48%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#f5b942" stop-opacity="0.10" />
+      <stop offset="55%" stop-color="#f5b942" stop-opacity="0.02" />
+      <stop offset="100%" stop-color="#f5b942" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 3D Metallic Ribbon 1 Gradient (Ref 1 Curved Chrome Ribbon) -->
+    <linearGradient id="ribbon-metal-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#243044" stop-opacity="0.9" />
+      <stop offset="20%" stop-color="#4a5d7c" stop-opacity="0.95" />
+      <stop offset="38%" stop-color="#9eb5d6" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="52%" stop-color="#8097b8" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#1c2738" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0a101b" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- 3D Metallic Ribbon 2 Gradient -->
+    <linearGradient id="ribbon-metal-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162030" stop-opacity="0.9" />
+      <stop offset="28%" stop-color="#384964" stop-opacity="0.9" />
+      <stop offset="48%" stop-color="#8aa1c2" stop-opacity="0.95" />
+      <stop offset="56%" stop-color="#d9e5f5" stop-opacity="1" />
+      <stop offset="68%" stop-color="#2c3a50" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#0c1320" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- 3D Metallic Ribbon 3 Gradient -->
+    <linearGradient id="ribbon-metal-3" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#4f6382" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#a6bddb" stop-opacity="0.95" />
+      <stop offset="42%" stop-color="#f1f5f9" stop-opacity="1" />
+      <stop offset="55%" stop-color="#324157" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#0d1422" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Blur filter for soft depth -->
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    <filter id="deep-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+    <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Base background -->
+  <rect width="100%" height="100%" fill="url(#bg-radial)" />
+
+  <!-- Ambient Light Orbs -->
+  <rect width="100%" height="100%" fill="url(#glow-cyan)" />
+  <rect width="100%" height="100%" fill="url(#glow-violet)" />
+  <rect width="100%" height="100%" fill="url(#glow-gold)" />
+
+  <!-- Deep 3D curved shapes (Background Depth) -->
+  <g filter="url(#deep-blur)" opacity="0.6">
+    <path d="M-150,50 C300,100 600,500 200,1100" stroke="url(#ribbon-metal-1)" stroke-width="140" fill="none" stroke-linecap="round" />
+    <path d="M1100,-150 C1550,200 1750,750 1350,1250" stroke="url(#ribbon-metal-2)" stroke-width="170" fill="none" stroke-linecap="round" />
+  </g>
+
+  <!-- Mid-ground 3D Curved Metallic Ribbons (Distinct & Visible Behind Glass) -->
+  <g filter="url(#soft-blur)" opacity="0.85">
+    <!-- Curved Ribbon flowing behind Left Sidebar (Reference Image 1) -->
+    <path d="M-60,140 C340,60 440,460 120,840 C-80,1060 -20,1190 220,1220" 
+          stroke="url(#ribbon-metal-1)" stroke-width="78" fill="none" stroke-linecap="round" />
+    
+    <!-- Chrome specular highlight line along the ribbon edge -->
+    <path d="M-55,142 C345,62 445,462 125,842" 
+          stroke="#ffffff" stroke-width="3" fill="none" opacity="0.85" filter="url(#glow-filter)" />
+
+    <!-- Big elegant arc sweeping across center-top down to bottom-right -->
+    <path d="M260,-60 C640,120 1080,80 1460,320 C1780,520 1960,820 2020,1100" 
+          stroke="url(#ribbon-metal-2)" stroke-width="92" fill="none" stroke-linecap="round" />
+
+    <!-- Specular rim highlight on upper arc -->
+    <path d="M300,-30 C660,135 1090,95 1470,330 C1760,525 1940,800 2000,1060" 
+          stroke="#ffffff" stroke-width="3.5" fill="none" opacity="0.9" filter="url(#glow-filter)" />
+
+    <!-- Third dynamic loop curving in lower center -->
+    <path d="M520,1180 C880,820 1360,780 1820,960" 
+          stroke="url(#ribbon-metal-3)" stroke-width="84" fill="none" stroke-linecap="round" />
+
+    <path d="M560,1160 C900,810 1370,770 1800,950" 
+          stroke="#e2e8f0" stroke-width="2.5" fill="none" opacity="0.75" />
+  </g>
+</svg>
